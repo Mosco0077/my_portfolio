@@ -1,4 +1,438 @@
-/* src/styles.css */
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+:root {
+  --bg: #eff6ff;
+  --panel: rgba(255, 255, 255, 0.84);
+  --panel-solid: #ffffff;
+  --line: rgba(148, 163, 184, 0.2);
+  --text: #16324f;
+  --muted: #5f7490;
+  --primary: #4f8cff;
+  --primary-dark: #2f6fe4;
+  --accent: #8ad7ff;
+  --success: #45b78c;
+  --shadow: 0 24px 60px rgba(79, 140, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(138, 215, 255, 0.55), transparent 28%),
+    linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell,
+.dashboard-shell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.hero-panel,
+.dashboard-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-panel {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-copy,
+.auth-card,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-copy {
+  padding: 48px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(79, 140, 255, 0.12);
+  color: var(--primary-dark);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.hero-copy h1,
+.dashboard-header h1 {
+  font-size: clamp(2.4rem, 4vw, 4.4rem);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.hero-copy p,
+.dashboard-header p,
+.auth-message,
+.upload-card p,
+.lesson-card p,
+.history-list,
+.file-card p {
+  color: var(--muted);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.hero-badges span,
+.tag-list span,
+.hint-chip,
+.confidence-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(79, 140, 255, 0.1);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.demo-card {
+  background: linear-gradient(135deg, rgba(79, 140, 255, 0.16), rgba(138, 215, 255, 0.22));
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.auth-card {
+  padding: 24px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.auth-tabs button,
+.secondary-btn,
+.primary-btn,
+.upload-button {
+  border: none;
+  border-radius: 18px;
+  padding: 14px 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.auth-tabs button {
+  background: rgba(226, 232, 240, 0.65);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.auth-tabs button.active,
+.primary-btn,
+.upload-button {
+  background: linear-gradient(135deg, var(--primary), #6ca8ff);
+  color: white;
+  box-shadow: 0 16px 32px rgba(79, 140, 255, 0.2);
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form label,
+.practice-inputs {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-form input,
+.practice-inputs input {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: var(--text);
+}
+
+.dashboard-header {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.profile-card,
+.path-card,
+.weak-card {
+  grid-column: span 4;
+}
+
+.overview-card {
+  grid-column: span 8;
+}
+
+.wide-panel {
+  grid-column: 1 / -1;
+}
+
+.profile-details,
+.stat-grid,
+.lesson-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.profile-details,
+.lesson-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.profile-details div,
+.stat-grid article,
+.lesson-grid article,
+.file-card,
+.practice-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 18px;
+}
+
+.profile-details span,
+.stat-grid span,
+.file-card span,
+.file-card small {
+  color: var(--muted);
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.stat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin: 20px 0;
+}
+
+.progress-block {
+  display: grid;
+  gap: 10px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 14px;
+  background: rgba(191, 219, 254, 0.6);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--success));
+}
+
+.path-list,
+.history-list,
+.lesson-grid ul,
+.lesson-grid ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.path-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.path-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.path-list li span {
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(79, 140, 255, 0.12);
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.upload-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.empty-state {
+  border: 1px dashed rgba(79, 140, 255, 0.35);
+  border-radius: 22px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.75);
+  text-align: center;
+}
+
+.file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.lesson-card .accent {
+  background: rgba(69, 183, 140, 0.14);
+  color: #157a57;
+}
+
+.practice-card {
+  margin-top: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.practice-inputs {
+  grid-template-columns: 1fr auto;
+}
+
+.feedback-box {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(79, 140, 255, 0.08);
+}
+
+.upload-message {
+  font-weight: 600;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.auth-tabs button:hover,
+.upload-button:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 980px) {
+  .hero-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card,
+  .path-card,
+  .weak-card,
+  .overview-card,
+  .wide-panel {
+    grid-column: auto;
+  }
+
+  .dashboard-header,
+  .section-title-row,
+  .practice-inputs {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell,
+  .dashboard-shell {
+    padding: 16px;
+  }
+
+  .hero-copy,
+  .auth-card,
+  .panel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .hero-copy h1,
+  .dashboard-header h1 {
+    font-size: 2.2rem;
+  }
+}
